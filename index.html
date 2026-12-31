@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>王某的神秘网页</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+/* 每一屏固定铺满，显式分层 */
+#page1,#page2,#page3,#page4,#page5,#page6{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100vw;
+  height:100vh;
+}
+
+/* ---------- 首页 page1 ---------- */
+#page1{
+  background: url("微信图片_20261230195958_30_129.jpg") no-repeat center;
+  background-size: cover;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  z-index:1;
+}
+.text-box{
+  color:#f09688;
+  margin-bottom:120px;
+}
+.text-box h1{
+  line-height:1.6;
+  margin:0;
+}
+.start-btn{
+  width:170px;
+  height:50px;
+  font-size:17px;
+  background:#2563eb;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+/* 右下角标签：h2 大小 */
+.help-link{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  color:#f09688;
+  text-decoration:none;
+  cursor:pointer;
+  z-index:250;
+}
+.help-link h2{
+  margin:0;
+  font-size:1.5em;
+  font-weight:bold;
+}
+
+/* ---------- 右上角关闭 × ---------- */
+.close-page{
+  position:fixed;
+  top:18px;
+  right:18px;
+  width:40px;
+  height:40px;
+  line-height:36px;
+  text-align:center;
+  font-size:26px;
+  color:#ffffff;
+  background:rgba(0,0,0,0.45);
+  border:none;
+  border-radius:50%;
+  cursor:pointer;
+  z-index:200;
+}
+.close-page:hover{
+  background:rgba(0,0,0,0.7);
+}
+
+/* ---------- 问卷 page2 ---------- */
+#page2{
+  display:none;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  background: url("微信图片_20261230214301_32_129.jpg") no-repeat center;
+  background-size: cover;
+  padding:30px 20px 120px;
+  z-index:2;
+}
+.survey-box{
+  max-width:600px;
+  margin:0 auto;
+}
+.question{
+  margin-bottom:35px;
+  font-size:18px;
+  color:#000000;
+}
+.option-item{
+  margin:8px 0;
+  cursor:pointer;
+  color:#000000;
+}
+.answer-card{
+  margin:40px 0;
+  text-align:center;
+  color:#000;
+  font-size:18px;
+}
+.answer-card input{
+  width:240px;
+  padding:8px;
+  font-size:16px;
+  text-align:center;
+}
+.submit-btn{
+  width:220px;
+  height:48px;
+  background:#ffd700;
+  color:#222;
+  border:none;
+  border-radius:6px;
+  font-size:16px;
+  display:block;
+  margin:40px auto 0;
+  cursor:pointer;
+}
+.surprise-btn{
+  position:fixed;
+  top:18px;
+  right:74px;
+  width:130px;
+  height:40px;
+  background:#ff6b35;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  z-index:150;
+}
+.modal-mask{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+  align-items:center;
+  justify-content:center;
+  z-index:300;
+}
+.modal-content{
+  background:white;
+  color:#222;
+  width:360px;
+  padding:25px;
+  position:relative;
+  border-radius:8px;
+  text-align:center;
+  font-size:18px;
+}
+.close-modal{
+  position:absolute;
+  top:8px;
+  right:12px;
+  font-size:22px;
+  cursor:pointer;
+  border:none;
+  background:transparent;
+}
+
+/* ---------- 疑问页 page3 ---------- */
+#page3{
+  display:none;
+  background: url("微信图片_20261230205425_31_129.jpg") no-repeat center;
+  background-size: cover;
+  flex-direction:column;
+  align-items:center;
+  padding-top:120px;
+  text-align:center;
+  z-index:3;
+}
+.page3-text{
+  color:#87cefa;
+  margin-bottom:90px;
+}
+.page3-text h2{
+  line-height:1.7;
+  margin:0;
+  font-weight:normal;
+}
+.page3-btn{
+  width:300px;
+  height:50px;
+  font-size:16px;
+  background:#ffd700;
+  color:#222222;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  margin-bottom:20px;
+}
+
+/* ---------- 提交提示 page4 ---------- */
+#page4{
+  display:none;
+  background: url("微信图片_20261230214302_33_129.jpg") no-repeat center;
+  background-size: cover;
+  align-items:center;
+  justify-content:center;
+  z-index:4;
+}
+.page4-box{
+  background:#fff;
+  padding:40px;
+  border-radius:10px;
+  font-size:20px;
+  color:#222;
+  text-align:center;
+}
+
+/* ---------- 真男人题目页 page5 ---------- */
+#page5{
+  display:none;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  background: url("微信图片_20261230225511_37_129.jpg") no-repeat center;
+  background-size: cover;
+  padding:110px 20px 200px;
+  z-index:5;
+}
+.page5-wrap{
+  max-width:600px;
+  margin:0 auto;
+  text-align:center;
+}
+.page5-title{
+  font-size:22px;
+  font-weight:bold;
+  margin-bottom:30px;
+  color:#ffffff;
+  text-shadow:0 1px 3px rgba(0,0,0,0.6);
+}
+.page5-question{
+  background:#2563eb;
+  border:2px solid #1e40af;
+  border-radius:10px;
+  padding:18px 16px;
+  margin-bottom:22px;
+  font-size:18px;
+  color:#ffffff;
+  text-align:center;
+}
+.page5-question p{
+  margin-bottom:12px;
+  font-weight:bold;
+}
+.p5-opt{
+  display:block;
+  background:#ffffff;
+  color:#000000;
+  border:2px solid transparent;
+  border-radius:8px;
+  padding:10px 12px;
+  margin:8px 0;
+  cursor:pointer;
+  text-align:left;
+  transition:all .15s;
+}
+.p5-opt:hover{
+  border-color:#ffd700;
+}
+.p5-opt input{
+  margin-right:6px;
+}
+.p5-opt.active{
+  background:#ffd700;
+  border-color:#ff8c00;
+  font-weight:bold;
+  color:#000000;
+}
+.page5-submit{
+  width:220px;
+  height:48px;
+  background:#ffd700;
+  color:#222;
+  border:none;
+  border-radius:6px;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:10px;
+}
+.page5-video{
+  position:fixed;
+  bottom:70px;
+  right:12px;
+  width:240px;
+  z-index:120;
+}
+.coin-btn{
+  position:fixed;
+  top:18px;
+  left:18px;
+  width:70px;
+  height:70px;
+  font-size:18px;
+  background:#ffc107;
+  color:#000000;
+  border:none;
+  border-radius:12px;
+  font-weight:bold;
+  cursor:pointer;
+  z-index:200;
+}
+
+/* ---------- 中病毒页 page6 ---------- */
+#page6{
+  display:none;
+  background:#ffffff;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  z-index:6;
+  padding:20px;
+}
+.page6-virus{
+  color:#ff0000;
+  font-size:1.5em;
+  line-height:1.9;
+  margin:0;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<!-- 首页 -->
+<div id="page1">
+  <div class="text-box">
+    <h1>仅需回答5道题，<br>我就能知道你是一个什么样的人。<br>
+    可以让我…多了解你一点吗？</h1>
+  </div>
+  <button class="start-btn" onclick="goPage('page2')">开始测试</button>
+
+  <a onclick="goPage('page3')" class="help-link">
+    <h2>对页面有疑问？点击这里</h2>
+  </a>
+</div>
+
+<!-- 问卷 page2 -->
+<div id="page2">
+  <button class="close-page" onclick="goPage('page1')">×</button>
+  <button class="surprise-btn" onclick="openModal()">点我有惊喜</button>
+
+  <div class="survey-box">
+    <div class="question">
+      <p>问题1：你的性别是：</p>
+      <div class="option-item" onclick="goPage('page5')">
+        <input type="radio" name="q1" onclick="goPage('page5')"> A 男性
+      </div>
+      <div class="option-item"><input type="radio" name="q1"> B 女性</div>
+    </div>
+    <div class="question">
+      <p>问题2：如果你穿进一本小说，只能选一种开局，你会选哪种？</p>
+      <div class="option-item"><input type="radio" name="q2"> A安稳小城，家人朋友在身边，日子平淡但可控</div>
+      <div class="option-item"><input type="radio" name="q2"> B去陌生大城市闯，可能失败，但有机会做喜欢的事</div>
+      <div class="option-item"><input type="radio" name="q2"> C先走稳妥路线，攒够底气，再追一次梦想</div>
+      <div class="option-item"><input type="radio" name="q2"> D跟着重要的人走，去哪都可以重新开始</div>
+    </div>
+    <div class="question">
+      <p>问题3：小说里哪种感情线最让你心动？</p>
+      <div class="option-item"><input type="radio" name="q3"> A两个人并肩作战，彼此成就</div>
+      <div class="option-item"><input type="radio" name="q3"> B不用多解释就能懂你的灵魂默契</div>
+      <div class="option-item"><input type="radio" name="q3"> C一方无条件偏爱、坚定守护</div>
+      <div class="option-item"><input type="radio" name="q3"> D势均力敌，互相拉扯又共同成长</div>
+    </div>
+    <div class="question">
+      <p>问题4：如果回头看自己的成长经历，你觉得自己更像哪一种长大的人？</p>
+      <div class="option-item"><input type="radio" name="q4"> A被稳稳托着长大，所以比较敢相信别人</div>
+      <div class="option-item"><input type="radio" name="q4"> B很早就明白很多事只能靠自己，所以习惯独立</div>
+      <div class="option-item"><input type="radio" name="q4"> C有过一段不太顺的日子，后来慢慢学会和自己和解</div>
+      <div class="option-item"><input type="radio" name="q4"> D环境变化比较多，所以很会适应，但不太容易完全交心</div>
+    </div>
+    <div class="question">
+      <p>问题5：如果你遇到一个让你心动的人，你最想先问他什么？</p>
+      <div class="option-item"><input type="radio" name="q5"> A你平时没事的时候最喜欢做什么？</div>
+      <div class="option-item"><input type="radio" name="q5"> B你觉得自己是个什么样的人？</div>
+      <div class="option-item"><input type="radio" name="q5"> C你难过的时候一般会怎么消化？</div>
+      <div class="option-item"><input type="radio" name="q5"> D你最近最想做成的一件事是什么？</div>
+    </div>
+
+    <div class="answer-card">
+      <p>答题卡：填写1～5题答案</p>
+      <input type="text" placeholder="例如：K S K B L">
+    </div>
+    <button class="submit-btn" onclick="goPage('page4')">确定提交</button>
+  </div>
+
+  <div class="modal-mask" id="modal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal()">×</button>
+      没有惊喜…也算惊喜对吧
+    </div>
+  </div>
+
+  <a onclick="goPage('page3')" class="help-link">
+    <h2>对页面有疑问？点击这里</h2>
+  </a>
+</div>
+
+<!-- 疑问页 page3 -->
+<div id="page3">
+  <button class="close-page" onclick="goPage('page1')">×</button>
+
+  <div class="page3-text">
+    <h2>
+你有什么疑问，问我为什么做这个吗<br>
+嘿嘿，那是因为，我已经关注你很久了<br>
+你是我人生中不可或缺的一部分呀<br>
+照顾好自己，多吃点好吃的，还有就是<br>
+新年快乐！<br>
+愿君年年皆胜意，岁岁常欢愉
+    </h2>
+  </div>
+  <button class="page3-btn" onclick="goPage('page1')">我知道了，也祝作者大大新年快乐</button>
+  <button class="page3-btn" onclick="goPage('page1')">才…才没有被感动到呢（傲娇脸）</button>
+</div>
+
+<!-- 提交提示 page4 -->
+<div id="page4">
+  <button class="close-page" onclick="goPage('page2')">×</button>
+  <div class="page4-box">
+    作者大大还没弄结果分析栏
+  </div>
+
+  <a onclick="goPage('page3')" class="help-link">
+    <h2>对页面有疑问？点击这里</h2>
+  </a>
+</div>
+
+<!-- 真男人题目 page5 -->
+<div id="page5">
+  <button class="close-page" onclick="goPage('page2')">×</button>
+  <button class="coin-btn">投币</button>
+
+  <div class="page5-wrap">
+    <div class="page5-title">真男人就来做点不一样的题目</div>
+
+    <div class="page5-question">
+      <p>你第一次陆管是什么时候</p>
+      <label class="p5-opt"><input type="radio" name="p5q1" onchange="pick(this)"> A 7.8岁</label>
+      <label class="p5-opt"><input type="radio" name="p5q1" onchange="pick(this)"> B 13.67岁</label>
+      <label class="p5-opt"><input type="radio" name="p5q1" onchange="pick(this)"> C 9.1岁</label>
+    </div>
+
+    <div class="page5-question">
+      <p>你为了拿到大结果都做过什么事</p>
+      <label class="p5-opt"><input type="radio" name="p5q2" onchange="pick(this)"> A 在女生面前表演后仰跳投不小心滑倒把路边大黄陪了</label>
+      <label class="p5-opt"><input type="radio" name="p5q2" onchange="pick(this)"> B 为了吸引女神注意在屁股上纹身假装自己是社会入</label>
+      <label class="p5-opt"><input type="radio" name="p5q2" onchange="pick(this)"> C 和女生约会穿开裆裤踩着楼梯做弓步耍帅不经意露出小喆</label>
+    </div>
+
+    <div class="page5-question">
+      <p>你最喜欢的神秘网站的网址是什么</p>
+      <label class="p5-opt"><input type="radio" name="p5q3" onchange="pick(this)"> A 现在发给我</label>
+      <label class="p5-opt"><input type="radio" name="p5q3" onchange="pick(this)"> B 马上发给我</label>
+      <label class="p5-opt"><input type="radio" name="p5q3" onchange="pick(this)"> C 立刻发给我</label>
+    </div>
+
+    <div class="page5-question">
+      <p>你第一次的女主角是</p>
+      <label class="p5-opt"><input type="radio" name="p5q4" onchange="pick(this)"> A 大象奶奶</label>
+      <label class="p5-opt"><input type="radio" name="p5q4" onchange="pick(this)"> B 菲菲公主</label>
+      <label class="p5-opt"><input type="radio" name="p5q4" onchange="pick(this)"> C 暖羊羊</label>
+    </div>
+
+    <div class="page5-question">
+      <p>做完这些题目你的感受是</p>
+      <label class="p5-opt"><input type="radio" name="p5q5" onchange="pick(this)"> A 好爽，好想现在配100头老母猪</label>
+      <label class="p5-opt"><input type="radio" name="p5q5" onchange="pick(this)"> B 不爽，浪费我道观的时间</label>
+      <label class="p5-opt"><input type="radio" name="p5q5" onchange="pick(this)"> C 幼稚，不如玩原神，不玩原神的都是我儿子</label>
+    </div>
+
+    <button class="page5-submit" onclick="goPage('page6')">确认提交</button>
+  </div>
+
+  <video class="page5-video" controls>
+    <source src="b1d1cced9a89f6fc1398658b43fbb9eb.mp4">
+  </video>
+
+  <a onclick="goPage('page3')" class="help-link">
+    <h2>对页面有疑问？点击这里</h2>
+  </a>
+</div>
+
+<!-- 中病毒页 page6 -->
+<div id="page6">
+  <button class="close-page" onclick="goPage('page1')">×</button>
+
+  <h2 class="page6-virus">
+    恭喜你！中病毒了！！！<br>
+    你的设备中了作者的67病毒，你需要在13.78小时内把最喜欢的室友给陪了<br>
+    若逾期作者会顺着网线来陪你
+  </h2>
+
+  <a onclick="goPage('page3')" class="help-link">
+    <h2>对页面有疑问？点击这里</h2>
+  </a>
+</div>
+
+<script>
+/* 页面切换 */
+function goPage(id){
+  var ids = ['page1','page2','page3','page4','page5','page6'];
+  for(var i = 0; i < ids.length; i++){
+    document.getElementById(ids[i]).style.display = 'none';
+  }
+  var cur = document.getElementById(id);
+  if(id === 'page1' || id === 'page3' || id === 'page4' || id === 'page6'){
+    cur.style.display = 'flex';
+  }else{
+    cur.style.display = 'block';
+  }
+  cur.scrollTop = 0;
+}
+
+/* page5 选项选中高亮：同组只亮一个 */
+function pick(el){
+  var group = document.getElementsByName(el.name);
+  for(var i = 0; i < group.length; i++){
+    group[i].parentNode.className = 'p5-opt';
+  }
+  el.parentNode.className = 'p5-opt active';
+}
+
+function openModal(){
+  document.getElementById('modal').style.display = 'flex';
+}
+function closeModal(){
+  document.getElementById('modal').style.display = 'none';
+}
+</script>
+</body>
+</html>
